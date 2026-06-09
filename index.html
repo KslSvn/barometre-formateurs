@@ -365,14 +365,25 @@
     <div class="section-card">
       <div class="section-title"><span class="num">1</span> Votre profil</div>
 
-      <div class="field">
-        <label for="prenom">Prénom <span class="req">*</span></label>
-        <input type="text" id="prenom" name="prenom" placeholder="Votre prénom" required />
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+        <div class="field" style="margin-bottom:0">
+          <label for="prenom">Prénom <span class="req">*</span></label>
+          <input type="text" id="prenom" name="prenom" placeholder="Votre prénom" required />
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label for="nom">Nom <span class="req">*</span></label>
+          <input type="text" id="nom" name="nom" placeholder="Votre nom" required />
+        </div>
       </div>
 
       <div class="field">
         <label for="email">E-mail professionnel <span class="req">*</span></label>
         <input type="email" id="email" name="email" placeholder="vous@domaine.fr" required />
+      </div>
+
+      <div class="field">
+        <label for="telephone">Téléphone (mobile ou fixe)</label>
+        <input type="tel" id="telephone" name="telephone" placeholder="06 00 00 00 00" />
       </div>
 
       <div class="field">
@@ -524,13 +535,12 @@
         <label>Connaissez-vous les leviers de financement disponibles pour votre formation ?
           <span class="hint">Cochez ce que vous connaissez déjà</span>
         </label>
-        <div class="choice-grid">
+        <div class="choice-grid two-col">
           <div class="choice-item check"><input type="checkbox" name="financement" id="fin1" value="CPF (Compte Personnel de Formation)" /><label for="fin1">💳 CPF</label></div>
-          <div class="choice-item check"><input type="checkbox" name="financement" id="fin2" value="OPCO (Opérateur de Compétences)" /><label for="fin2">🏢 OPCO</label></div>
+          <div class="choice-item check"><input type="checkbox" name="financement" id="fin2" value="Agefice (TNS du commerce et de l'industrie)" /><label for="fin2">🏪 Agefice</label></div>
           <div class="choice-item check"><input type="checkbox" name="financement" id="fin3" value="FIF-PL (professions libérales)" /><label for="fin3">🔖 FIF-PL</label></div>
           <div class="choice-item check"><input type="checkbox" name="financement" id="fin4" value="Plan de développement des compétences" /><label for="fin4">📋 Plan compétences entreprise</label></div>
-          <div class="choice-item check"><input type="checkbox" name="financement" id="fin5" value="Fond propres / autofinancement" /><label for="fin5">💰 Fonds propres</label></div>
-          <div class="choice-item check"><input type="checkbox" name="financement" id="fin6" value="Aide régionale / France Travail" /><label for="fin6">🗺️ Aides régionales / France Travail</label></div>
+          <div class="choice-item check"><input type="checkbox" name="financement" id="fin5" value="Fonds propres / autofinancement" /><label for="fin5">💰 Fonds propres</label></div>
         </div>
         <div style="margin-top:14px;">
           <label style="font-weight:500;font-size:13.5px;color:var(--muted);">Souhaiteriez-vous être accompagné(e) pour identifier et activer ces financements ?</label>
@@ -545,42 +555,18 @@
 
     <!-- ═══ 5. SATISFACTION & RECOMMANDATION ═══ -->
     <div class="section-card">
-      <div class="section-title"><span class="num">5</span> Votre relation avec l'Académie</div>
+      <div class="section-title"><span class="num">5</span> Vous avez une formation à proposer ou à animer ?</div>
 
       <div class="field">
-        <label>Avez-vous déjà suivi une formation avec nous ?</label>
-        <div class="choice-grid two-col">
-          <div class="choice-item"><input type="radio" name="client" id="c1" value="Oui, plusieurs fois" /><label for="c1">Oui, plusieurs fois</label></div>
-          <div class="choice-item"><input type="radio" name="client" id="c2" value="Oui, une fois" /><label for="c2">Oui, une fois</label></div>
-          <div class="choice-item"><input type="radio" name="client" id="c3" value="Non, jamais" /><label for="c3">Non, jamais</label></div>
-          <div class="choice-item"><input type="radio" name="client" id="c4" value="J'envisage de le faire" /><label for="c4">J'envisage de le faire</label></div>
-        </div>
-      </div>
-
-      <div class="field" id="satField">
-        <label>Si oui — votre niveau de satisfaction global</label>
-        <div class="stars-row">
-          <span class="star-label">★ Note</span>
-          <div class="stars-group">
-            <input type="radio" name="satisfaction" id="s5" value="5" /><label for="s5">★</label>
-            <input type="radio" name="satisfaction" id="s4" value="4" /><label for="s4">★</label>
-            <input type="radio" name="satisfaction" id="s3" value="3" /><label for="s3">★</label>
-            <input type="radio" name="satisfaction" id="s2" value="2" /><label for="s2">★</label>
-            <input type="radio" name="satisfaction" id="s1" value="1" /><label for="s1">★</label>
+        <div style="background: linear-gradient(135deg, #fff5f0 0%, #fef3e2 100%); border: 2px dashed var(--accent); border-radius: 10px; padding: 20px 22px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+            <span style="font-size:26px;">💡</span>
+            <div>
+              <div style="font-size:15px; font-weight:700; color:var(--primary);">Partagez votre idée — thème, public, format, durée, expertise que vous souhaitez mobiliser…</div>
+            </div>
           </div>
-          <span class="star-label" id="starVal" style="color:var(--accent);font-weight:700;font-size:13px;"></span>
+          <textarea name="proposition_formation" rows="4" placeholder="Ex : Je propose une formation d'une journée sur la facilitation graphique pour formateurs débutants. Je peux l'animer en présentiel sur Lyon..." style="width:100%; padding:10px 14px; border:1px solid #f5c6aa; border-radius:7px; font-size:14px; background:#fff; color:var(--text); outline:none; resize:vertical;"></textarea>
         </div>
-      </div>
-
-      <div class="field">
-        <label>Probabilité de recommander l'Académie à un confrère</label>
-        <div class="range-wrap">
-          <span style="font-size:12px;color:var(--muted)">0</span>
-          <input type="range" name="nps" id="npsRange" min="0" max="10" value="7" />
-          <span style="font-size:12px;color:var(--muted)">10</span>
-          <div class="range-value" id="npsVal">7</div>
-        </div>
-        <div class="range-labels"><span>Pas du tout probable</span><span>Extrêmement probable</span></div>
       </div>
     </div>
 
@@ -616,19 +602,6 @@
 </main>
 
 <script>
-  // ── NPS Slider
-  const npsRange = document.getElementById('npsRange');
-  const npsVal   = document.getElementById('npsVal');
-  npsRange.addEventListener('input', () => { npsVal.textContent = npsRange.value; });
-
-  // ── Stars label
-  const starLabels = ['', 'Décevant', 'Passable', 'Bien', 'Très bien', 'Excellent !'];
-  document.querySelectorAll('.stars-group input').forEach(inp => {
-    inp.addEventListener('change', () => {
-      document.getElementById('starVal').textContent = starLabels[inp.value] || '';
-    });
-  });
-
   // ── Progress bar (based on filled required fields)
   function updateProgress() {
     const required = document.querySelectorAll('[required]');
