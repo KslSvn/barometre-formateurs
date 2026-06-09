@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baromètre des besoins — L'Académie des Formateurs</title>
+  <style>
+    :root {
+      --primary: #1a2e5a;
+      --accent: #e85d26;
+      --accent-light: #f5803e;
+      --bg: #f7f8fc;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --success: #059669;
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #0d4b8c 100%);
+      color: #fff;
+      padding: 48px 24px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 70% 50%, rgba(232,93,38,0.18) 0%, transparent 60%);
+    }
+    .header-badge {
+      display: inline-block;
+      background: rgba(232,93,38,0.25);
+      color: #fbbf74;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(232,93,38,0.4);
+    }
+    header h1 {
+      font-size: clamp(22px, 4vw, 34px);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      position: relative;
+    }
+    header h1 span { color: #f5803e; }
+    header p {
+      font-size: 15px;
+      color: rgba(255,255,255,0.8);
+      max-width: 560px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* ── PROGRESS ── */
+    .progress-bar-wrap {
+      background: var(--border);
+      height: 4px;
+    }
+    .progress-bar-fill {
+      height: 4px;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+
+    /* ── LAYOUT ── */
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 32px 16px 64px;
+    }
+
+    /* ── SECTION CARD ── */
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border);
+    }
+    .section-title .num {
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ── FIELD ── */
+    .field { margin-bottom: 22px; }
+    .field:last-child { margin-bottom: 0; }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    label .req { color: var(--accent); margin-left: 2px; }
+    label .hint {
+      display: block;
+      font-weight: 400;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 14px;
+      color: var(--text);
+      background: #fafafa;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+      background: #fff;
+    }
+    textarea { resize: vertical; min-height: 90px; }
+
+    /* ── RADIO / CHECK GRID ── */
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px;
+    }
+    .choice-grid.two-col {
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    }
+
+    .choice-item {
+      position: relative;
+    }
+    .choice-item input[type="radio"],
+    .choice-item input[type="checkbox"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .choice-item label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 500;
+      background: #fafafa;
+      transition: all 0.15s;
+      margin: 0;
+    }
+    .choice-item label::before {
+      content: '';
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+      border: 2px solid #d1d5db;
+      border-radius: 50%;
+      transition: all 0.15s;
+    }
+    .choice-item.check label::before { border-radius: 4px; }
+
+    .choice-item input:checked + label {
+      border-color: var(--accent);
+      background: #fff5f0;
+      color: #c2410c;
+    }
+    .choice-item input:checked + label::before {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .choice-item label:hover {
+      border-color: #9ca3af;
+      background: #f3f4f6;
+    }
+
+    /* ── STARS ── */
+    .stars-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .stars-row .star-label {
+      font-size: 12px;
+      color: var(--muted);
+      min-width: 50px;
+    }
+    .stars-group {
+      display: flex;
+      gap: 4px;
+      direction: rtl;
+    }
+    .stars-group input[type="radio"] {
+      display: none;
+    }
+    .stars-group label {
+      font-size: 26px;
+      cursor: pointer;
+      color: #d1d5db;
+      transition: color 0.15s;
+      margin: 0;
+    }
+    .stars-group input:checked ~ label,
+    .stars-group label:hover,
+    .stars-group label:hover ~ label {
+      color: #f59e0b;
+    }
+
+    /* ── RANGE SLIDER ── */
+    .range-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    input[type="range"] {
+      flex: 1;
+      height: 6px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .range-value {
+      min-width: 36px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 16px;
+    }
+    .range-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ── SUBMIT ── */
+    .submit-wrap {
+      text-align: center;
+      margin-top: 8px;
+    }
+    button[type="submit"] {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+      color: #fff;
+      border: none;
+      padding: 15px 48px;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: 50px;
+      cursor: pointer;
+      letter-spacing: 0.3px;
+      box-shadow: 0 4px 16px rgba(232,93,38,0.35);
+      transition: all 0.2s;
+    }
+    button[type="submit"]:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(232,93,38,0.4);
+    }
+    button[type="submit"]:active { transform: translateY(0); }
+
+    .submit-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    /* ── SUCCESS ── */
+    #success-msg {
+      display: none;
+      text-align: center;
+      padding: 60px 24px;
+    }
+    #success-msg .check-icon {
+      font-size: 56px;
+      margin-bottom: 16px;
+    }
+    #success-msg h2 {
+      font-size: 24px;
+      color: var(--success);
+      margin-bottom: 10px;
+    }
+    #success-msg p {
+      color: var(--muted);
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 500px) {
+      .section-card { padding: 20px 16px; }
+      .choice-grid { grid-template-columns: 1fr; }
+      .choice-grid.two-col { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-badge">🎯 Académie des Formateurs</div>
+  <h1>Baromètre <span>des besoins</span> en formation</h1>
+  <p>Votre avis façonne notre catalogue. 5 minutes pour co-construire les formations dont vous avez vraiment besoin.</p>
+</header>
+<div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBar"></div></div>
+
+<main>
+
+  <form id="sondageForm" action="https://formspree.io/f/xjgdrrgj" method="POST">
+
+    <!-- Honey pot anti-spam -->
+    <input type="text" name="_gotcha" style="display:none" />
+    <input type="hidden" name="_subject" value="🎯 Nouveau baromètre formateur — Académie des Formateurs" />
+
+    <!-- ═══ 1. PROFIL ═══ -->
+    <div class="section-card">
+      <div class="section-title"><span class="num">1</span> Votre profil</div>
+
+      <div class="field">
+        <label for="prenom">Prénom <span class="req">*</span></label>
+        <input type="text" id="prenom" name="prenom" placeholder="Votre prénom" required />
+      </div>
+
+      <div class="field">
+        <label for="email">E-mail professionnel <span class="req">*</span></label>
+        <input type="email" id="email" name="email" placeholder="vous@domaine.fr" required />
+      </div>
+
+      <div class="field">
+        <label for="statut">Statut <span class="req">*</span></label>
+        <select id="statut" name="statut" required>
+          <option value="">— Sélectionner —</option>
+          <option>Formateur indépendant (déjà client de l'Académie)</option>
+          <option>Formateur indépendant (pas encore client)</option>
+          <option>Formateur salarié d'un OF</option>
+          <option>Consultant-formateur</option>
+          <option>Responsable pédagogique / ingénieur de formation</option>
+          <option>Autre</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Années d'expérience en formation</label>
+        <div class="choice-grid two-col">
+          <div class="choice-item"><input type="radio" name="experience" id="exp1" value="Moins de 2 ans" /><label for="exp1">Moins de 2 ans</label></div>
+          <div class="choice-item"><input type="radio" name="experience" id="exp2" value="2 à 5 ans" /><label for="exp2">2 à 5 ans</label></div>
+          <div class="choice-item"><input type="radio" name="experience" id="exp3" value="5 à 10 ans" /><label for="exp3">5 à 10 ans</label></div>
+          <div class="choice-item"><input type="radio" name="experience" id="exp4" value="Plus de 10 ans" /><label for="exp4">Plus de 10 ans</label></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Domaines d'intervention principaux <span class="req">*</span>
+          <span class="hint">Plusieurs choix possibles</span>
+        </label>
+        <div class="choice-grid">
+          <div class="choice-item check"><input type="checkbox" name="domaine" id="d1" value="Management / Leadership" /><label for="d1">Management / Leadership</label></div>
+          <div class="choice-item check"><input type="checkbox" name="domaine" id="d2" value="Digital / IA / Numérique" /><label for="d2">Digital / IA / Numérique</label></div>
+          <div class="choice-item check"><input type="checkbox" name="domaine" id="d3" value="Soft skills / Communication" /><label for="d3">Soft skills / Communication</label></div>
+          <div class="choice-item check"><input type="checkbox" name="domaine" id="d4" value="Commerce / Vente" /><label for="d4">Commerce / Vente</label></div>
+          <div class="choice-item check"><input type="checkbox" name="domaine" id="d5" value="RH / Droit du travail" /><label for="d5">RH / Droit du travail</label></div>
+          <div class="choice-item check"><input type="checkbox" name="domaine" id="d6" value="Techniques métiers" /><label for="d6">Techniques métiers</label></div>
+          <div class="choice-item check"><input type="checkbox" name="domaine" id="d7" value="Santé / Sécurité" /><label for="d7">Santé / Sécurité</label></div>
+          <div class="choice-item check"><input type="checkbox" name="domaine" id="d8" value="Langues" /><label for="d8">Langues</label></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ 2. DÉFIS ACTUELS ═══ -->
+    <div class="section-card">
+      <div class="section-title"><span class="num">2</span> Vos défis actuels</div>
+
+      <div class="field">
+        <label>Quels sont vos principaux points de douleur en ce moment ? <span class="req">*</span>
+          <span class="hint">Choisissez jusqu'à 3 priorités</span>
+        </label>
+        <div class="choice-grid">
+          <div class="choice-item check"><input type="checkbox" name="defi" id="p1" value="Intégrer l'IA dans mes formations" /><label for="p1">Intégrer l'IA dans mes formations</label></div>
+          <div class="choice-item check"><input type="checkbox" name="defi" id="p2" value="Concevoir des formations engageantes" /><label for="p2">Concevoir des formations engageantes</label></div>
+          <div class="choice-item check"><input type="checkbox" name="defi" id="p3" value="Me conformer à Qualiopi" /><label for="p3">Me conformer à Qualiopi</label></div>
+          <div class="choice-item check"><input type="checkbox" name="defi" id="p4" value="Développer mon activité commerciale" /><label for="p4">Développer mon activité commerciale</label></div>
+          <div class="choice-item check"><input type="checkbox" name="defi" id="p5" value="Passer au distanciel / blended" /><label for="p5">Passer au distanciel / blended</label></div>
+          <div class="choice-item check"><input type="checkbox" name="defi" id="p6" value="Maîtriser les outils digitaux" /><label for="p6">Maîtriser les outils digitaux</label></div>
+          <div class="choice-item check"><input type="checkbox" name="defi" id="p7" value="Fidéliser mes apprenants" /><label for="p7">Fidéliser mes apprenants</label></div>
+          <div class="choice-item check"><input type="checkbox" name="defi" id="p8" value="Évaluer l'impact de mes formations" /><label for="p8">Évaluer l'impact de mes formations</label></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="defi_autre">Autre défi que vous souhaitez mentionner ?</label>
+        <textarea id="defi_autre" name="defi_autre" placeholder="Décrivez librement votre situation..."></textarea>
+      </div>
+    </div>
+
+    <!-- ═══ 3. BESOINS EN FORMATION ═══ -->
+    <div class="section-card">
+      <div class="section-title"><span class="num">3</span> Vos besoins en formation</div>
+
+      <div class="field">
+        <label>Sur quels thèmes souhaiteriez-vous vous former en priorité ?
+          <span class="hint">Cochez tout ce qui vous intéresse</span>
+        </label>
+        <div class="choice-grid">
+          <div class="choice-item check"><input type="checkbox" name="besoin" id="b1" value="IA générative et prompt engineering" /><label for="b1">🤖 IA générative & prompt engineering</label></div>
+          <div class="choice-item check"><input type="checkbox" name="besoin" id="b2" value="Méthodes actives et neuropédagogie" /><label for="b2">🧠 Méthodes actives & neuropédagogie</label></div>
+          <div class="choice-item check"><input type="checkbox" name="besoin" id="b3" value="Ingénierie de formation 6.0" /><label for="b3">⚙️ Ingénierie de formation 6.0</label></div>
+          <div class="choice-item check"><input type="checkbox" name="besoin" id="b4" value="Gamification et serious game" /><label for="b4">🎮 Gamification & serious game</label></div>
+          <div class="choice-item check"><input type="checkbox" name="besoin" id="b5" value="Animation de communautés apprenantes" /><label for="b5">🌐 Animation de communautés apprenantes</label></div>
+          <div class="choice-item check"><input type="checkbox" name="besoin" id="b6" value="Storytelling et prise de parole" /><label for="b6">🎤 Storytelling & prise de parole</label></div>
+          <div class="choice-item check"><input type="checkbox" name="besoin" id="b7" value="Micro-learning et snack content" /><label for="b7">⚡ Micro-learning & snack content</label></div>
+          <div class="choice-item check"><input type="checkbox" name="besoin" id="b8" value="Stratégie commerciale pour formateurs" /><label for="b8">💼 Stratégie commerciale formateur</label></div>
+          <div class="choice-item check"><input type="checkbox" name="besoin" id="b9" value="Qualiopi : maîtrise et audit" /><label for="b9">✅ Qualiopi : maîtrise & audit</label></div>
+          <div class="choice-item check"><input type="checkbox" name="besoin" id="b10" value="Outils auteurs (LMS, e-learning)" /><label for="b10">💻 Outils auteurs / LMS / e-learning</label></div>
+          <div class="choice-item check"><input type="checkbox" name="besoin" id="b11" value="Intelligence collective et facilitation" /><label for="b11">🤝 Intelligence collective & facilitation</label></div>
+          <div class="choice-item check"><input type="checkbox" name="besoin" id="b12" value="Évaluation de l'impact (Kirkpatrick)" /><label for="b12">📊 Évaluation de l'impact</label></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="besoin_libre">Une formation que vous rêveriez de trouver dans notre catalogue ?</label>
+        <textarea id="besoin_libre" name="besoin_libre" placeholder="Soyez précis : titre, durée, public visé..."></textarea>
+      </div>
+    </div>
+
+    <!-- ═══ 4. MODALITÉS ═══ -->
+    <div class="section-card">
+      <div class="section-title"><span class="num">4</span> Modalités préférées</div>
+
+      <div class="field">
+        <label>Format de formation idéal <span class="req">*</span></label>
+        <div class="choice-grid">
+          <div class="choice-item"><input type="radio" name="format" id="f1" value="Présentiel (journée)" /><label for="f1">🏫 Présentiel (journée)</label></div>
+          <div class="choice-item"><input type="radio" name="format" id="f2" value="Distanciel (classe virtuelle)" /><label for="f2">💻 Distanciel (classe virtuelle)</label></div>
+          <div class="choice-item"><input type="radio" name="format" id="f3" value="Blended learning" /><label for="f3">🔀 Blended learning</label></div>
+          <div class="choice-item"><input type="radio" name="format" id="f4" value="Micro-learning asynchrone" /><label for="f4">⚡ Micro-learning asynchrone</label></div>
+          <div class="choice-item"><input type="radio" name="format" id="f5" value="Coaching individuel" /><label for="f5">🎯 Coaching individuel</label></div>
+          <div class="choice-item"><input type="radio" name="format" id="f6" value="Communauté de pratique" /><label for="f6">🌐 Communauté de pratique</label></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Durée de formation idéale par session</label>
+        <div class="choice-grid two-col">
+          <div class="choice-item"><input type="radio" name="duree" id="dur1" value="1 à 2 heures" /><label for="dur1">1 à 2 heures</label></div>
+          <div class="choice-item"><input type="radio" name="duree" id="dur2" value="Demi-journée" /><label for="dur2">Demi-journée</label></div>
+          <div class="choice-item"><input type="radio" name="duree" id="dur3" value="1 journée" /><label for="dur3">1 journée</label></div>
+          <div class="choice-item"><input type="radio" name="duree" id="dur4" value="2 à 3 jours" /><label for="dur4">2 à 3 jours</label></div>
+          <div class="choice-item"><input type="radio" name="duree" id="dur5" value="Parcours long (> 3 jours)" /><label for="dur5">Parcours long (> 3 j)</label></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Horizon de formation : quand souhaiteriez-vous vous former ?</label>
+        <div class="choice-grid two-col">
+          <div class="choice-item"><input type="radio" name="horizon" id="h1" value="Dans les 3 prochains mois" /><label for="h1">Dans les 3 mois</label></div>
+          <div class="choice-item"><input type="radio" name="horizon" id="h2" value="Dans les 6 prochains mois" /><label for="h2">Dans les 6 mois</label></div>
+          <div class="choice-item"><input type="radio" name="horizon" id="h3" value="D'ici la fin d'année" /><label for="h3">D'ici la fin d'année</label></div>
+          <div class="choice-item"><input type="radio" name="horizon" id="h4" value="En 2027" /><label for="h4">En 2027</label></div>
+          <div class="choice-item"><input type="radio" name="horizon" id="h5" value="Pas encore décidé" /><label for="h5">Pas encore décidé</label></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Budget formation envisagé (par an) <span class="req">*</span></label>
+        <div class="choice-grid two-col">
+          <div class="choice-item"><input type="radio" name="budget" id="bud1" value="Moins de 500 €" /><label for="bud1">Moins de 500 €</label></div>
+          <div class="choice-item"><input type="radio" name="budget" id="bud2" value="500 à 1 000 €" /><label for="bud2">500 à 1 000 €</label></div>
+          <div class="choice-item"><input type="radio" name="budget" id="bud3" value="1 000 à 2 500 €" /><label for="bud3">1 000 à 2 500 €</label></div>
+          <div class="choice-item"><input type="radio" name="budget" id="bud4" value="Plus de 2 500 €" /><label for="bud4">Plus de 2 500 €</label></div>
+          <div class="choice-item"><input type="radio" name="budget" id="bud5" value="CPF / financement OPCO" /><label for="bud5">CPF / financement OPCO</label></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Connaissez-vous les leviers de financement disponibles pour votre formation ?
+          <span class="hint">Cochez ce que vous connaissez déjà</span>
+        </label>
+        <div class="choice-grid">
+          <div class="choice-item check"><input type="checkbox" name="financement" id="fin1" value="CPF (Compte Personnel de Formation)" /><label for="fin1">💳 CPF</label></div>
+          <div class="choice-item check"><input type="checkbox" name="financement" id="fin2" value="OPCO (Opérateur de Compétences)" /><label for="fin2">🏢 OPCO</label></div>
+          <div class="choice-item check"><input type="checkbox" name="financement" id="fin3" value="FIF-PL (professions libérales)" /><label for="fin3">🔖 FIF-PL</label></div>
+          <div class="choice-item check"><input type="checkbox" name="financement" id="fin4" value="Plan de développement des compétences" /><label for="fin4">📋 Plan compétences entreprise</label></div>
+          <div class="choice-item check"><input type="checkbox" name="financement" id="fin5" value="Fond propres / autofinancement" /><label for="fin5">💰 Fonds propres</label></div>
+          <div class="choice-item check"><input type="checkbox" name="financement" id="fin6" value="Aide régionale / France Travail" /><label for="fin6">🗺️ Aides régionales / France Travail</label></div>
+        </div>
+        <div style="margin-top:14px;">
+          <label style="font-weight:500;font-size:13.5px;color:var(--muted);">Souhaiteriez-vous être accompagné(e) pour identifier et activer ces financements ?</label>
+          <div class="choice-grid two-col" style="margin-top:8px;">
+            <div class="choice-item"><input type="radio" name="aide_financement" id="af1" value="Oui, c'est une vraie attente" /><label for="af1">✅ Oui, c'est une vraie attente</label></div>
+            <div class="choice-item"><input type="radio" name="aide_financement" id="af2" value="Peut-être, pourquoi pas" /><label for="af2">🤔 Peut-être</label></div>
+            <div class="choice-item"><input type="radio" name="aide_financement" id="af3" value="Non, je me débrouille seul(e)" /><label for="af3">👍 Je gère seul(e)</label></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ 5. SATISFACTION & RECOMMANDATION ═══ -->
+    <div class="section-card">
+      <div class="section-title"><span class="num">5</span> Votre relation avec l'Académie</div>
+
+      <div class="field">
+        <label>Avez-vous déjà suivi une formation avec nous ?</label>
+        <div class="choice-grid two-col">
+          <div class="choice-item"><input type="radio" name="client" id="c1" value="Oui, plusieurs fois" /><label for="c1">Oui, plusieurs fois</label></div>
+          <div class="choice-item"><input type="radio" name="client" id="c2" value="Oui, une fois" /><label for="c2">Oui, une fois</label></div>
+          <div class="choice-item"><input type="radio" name="client" id="c3" value="Non, jamais" /><label for="c3">Non, jamais</label></div>
+          <div class="choice-item"><input type="radio" name="client" id="c4" value="J'envisage de le faire" /><label for="c4">J'envisage de le faire</label></div>
+        </div>
+      </div>
+
+      <div class="field" id="satField">
+        <label>Si oui — votre niveau de satisfaction global</label>
+        <div class="stars-row">
+          <span class="star-label">★ Note</span>
+          <div class="stars-group">
+            <input type="radio" name="satisfaction" id="s5" value="5" /><label for="s5">★</label>
+            <input type="radio" name="satisfaction" id="s4" value="4" /><label for="s4">★</label>
+            <input type="radio" name="satisfaction" id="s3" value="3" /><label for="s3">★</label>
+            <input type="radio" name="satisfaction" id="s2" value="2" /><label for="s2">★</label>
+            <input type="radio" name="satisfaction" id="s1" value="1" /><label for="s1">★</label>
+          </div>
+          <span class="star-label" id="starVal" style="color:var(--accent);font-weight:700;font-size:13px;"></span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Probabilité de recommander l'Académie à un confrère</label>
+        <div class="range-wrap">
+          <span style="font-size:12px;color:var(--muted)">0</span>
+          <input type="range" name="nps" id="npsRange" min="0" max="10" value="7" />
+          <span style="font-size:12px;color:var(--muted)">10</span>
+          <div class="range-value" id="npsVal">7</div>
+        </div>
+        <div class="range-labels"><span>Pas du tout probable</span><span>Extrêmement probable</span></div>
+      </div>
+    </div>
+
+    <!-- ═══ 6. LIBRE ═══ -->
+    <div class="section-card">
+      <div class="section-title"><span class="num">6</span> Votre mot de la fin</div>
+      <div class="field">
+        <label for="message">Un message, une idée, une attente particulière pour l'Académie ?</label>
+        <textarea id="message" name="message" rows="4" placeholder="Exprimez-vous librement — votre retour nous aide à construire les formations de demain !"></textarea>
+      </div>
+      <div class="field">
+        <label>Acceptez-vous d'être recontacté(e) pour approfondir vos besoins ?</label>
+        <div class="choice-grid two-col">
+          <div class="choice-item"><input type="radio" name="recontact" id="r1" value="Oui, avec plaisir" /><label for="r1">✅ Oui, avec plaisir</label></div>
+          <div class="choice-item"><input type="radio" name="recontact" id="r2" value="Non merci" /><label for="r2">❌ Non merci</label></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="submit-wrap">
+      <button type="submit">🚀 Envoyer mon baromètre</button>
+      <p class="submit-note">🔒 Vos réponses sont confidentielles et utilisées uniquement pour améliorer notre offre.</p>
+    </div>
+
+  </form>
+
+  <div id="success-msg">
+    <div class="check-icon">🎉</div>
+    <h2>Merci pour votre contribution !</h2>
+    <p>Vos réponses ont bien été enregistrées. L'équipe de l'Académie les analysera avec attention pour co-construire des formations toujours plus adaptées à vos besoins.</p>
+  </div>
+
+</main>
+
+<script>
+  // ── NPS Slider
+  const npsRange = document.getElementById('npsRange');
+  const npsVal   = document.getElementById('npsVal');
+  npsRange.addEventListener('input', () => { npsVal.textContent = npsRange.value; });
+
+  // ── Stars label
+  const starLabels = ['', 'Décevant', 'Passable', 'Bien', 'Très bien', 'Excellent !'];
+  document.querySelectorAll('.stars-group input').forEach(inp => {
+    inp.addEventListener('change', () => {
+      document.getElementById('starVal').textContent = starLabels[inp.value] || '';
+    });
+  });
+
+  // ── Progress bar (based on filled required fields)
+  function updateProgress() {
+    const required = document.querySelectorAll('[required]');
+    let filled = 0;
+    required.forEach(el => { if (el.value) filled++; });
+    const pct = Math.round((filled / required.length) * 100);
+    document.getElementById('progressBar').style.width = pct + '%';
+  }
+  document.getElementById('sondageForm').addEventListener('input', updateProgress);
+  document.getElementById('sondageForm').addEventListener('change', updateProgress);
+
+  // ── Checkbox limit (max 3 for défis)
+  document.querySelectorAll('input[name="defi"]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      const checked = document.querySelectorAll('input[name="defi"]:checked');
+      if (checked.length > 3) {
+        cb.checked = false;
+      }
+    });
+  });
+
+  // ── AJAX submit via Formspree
+  const form = document.getElementById('sondageForm');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button[type="submit"]');
+    btn.textContent = '⏳ Envoi en cours...';
+    btn.disabled = true;
+
+    const data = new FormData(form);
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        form.style.display = 'none';
+        document.getElementById('success-msg').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        btn.textContent = '❌ Erreur — Réessayez';
+        btn.disabled = false;
+      }
+    } catch {
+      btn.textContent = '❌ Erreur réseau — Réessayez';
+      btn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
