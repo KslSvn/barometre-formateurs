@@ -4,34 +4,70 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Baromètre des besoins — L'Académie des Formateurs</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    /* ── TOKENS HOMNEO BUSINESS SCHOOL ── */
     :root {
-      --primary: #1a2e5a;
-      --accent: #e85d26;
-      --accent-light: #f5803e;
-      --bg: #f7f8fc;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --success: #059669;
-      --radius: 10px;
+      --navy-800:   #111827;
+      --navy-700:   #1f2937;
+      --navy-600:   #374151;
+      --gold-500:   #D9A74A;
+      --gold-400:   #E8BA65;
+      --gold-muted: #C5A059;
+      --cyan-500:   #14B2D4;
+      --cyan-light: rgba(20, 178, 212, 0.12);
+
+      --bg:         #F8FAFC;
+      --surface:    #FFFFFF;
+      --border:     #CBD5E1;
+      --text:       #111827;
+      --muted:      #6B7280;
+      --success:    #059669;
+
+      --font-display: 'Montserrat', system-ui, sans-serif;
+      --font-body:    'Inter', system-ui, sans-serif;
+      --radius:       8px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-family: var(--font-body);
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
     }
 
-    /* ── HEADER ── */
+    /* ── TOPBAR ── */
+    .topbar {
+      background: var(--navy-800);
+      padding: 12px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .topbar-brand {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-500);
+    }
+    .topbar-label {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* ── HERO ── */
     header {
-      background: linear-gradient(135deg, var(--primary) 0%, #0d4b8c 100%);
+      background: var(--navy-800);
       color: #fff;
-      padding: 48px 24px 40px;
+      padding: 52px 24px 44px;
       text-align: center;
       position: relative;
       overflow: hidden;
@@ -40,88 +76,119 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 70% 50%, rgba(232,93,38,0.18) 0%, transparent 60%);
+      background: radial-gradient(ellipse at 65% 40%, rgba(217,167,74,0.10) 0%, transparent 60%);
+      pointer-events: none;
     }
+    /* Liseré or obligatoire sous le hero */
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 5px;
+      background: var(--gold-500);
+    }
+
     .header-badge {
-      display: inline-block;
-      background: rgba(232,93,38,0.25);
-      color: #fbbf74;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(217,167,74,0.15);
+      color: var(--gold-400);
+      font-family: var(--font-body);
       font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      padding: 4px 14px;
+      padding: 5px 16px;
       border-radius: 20px;
-      margin-bottom: 16px;
-      border: 1px solid rgba(232,93,38,0.4);
-    }
-    header h1 {
-      font-size: clamp(22px, 4vw, 34px);
-      font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 12px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(217,167,74,0.35);
       position: relative;
     }
-    header h1 span { color: #f5803e; }
-    header p {
+    header h1 {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 4vw, 34px);
+      font-weight: 700;
+      line-height: 1.2;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      margin-bottom: 14px;
+      position: relative;
+    }
+    header h1 em {
+      font-style: normal;
+      color: var(--gold-500);
+    }
+    header .hero-sub {
+      font-family: var(--font-body);
       font-size: 15px;
-      color: rgba(255,255,255,0.8);
+      color: rgba(255,255,255,0.75);
       max-width: 560px;
       margin: 0 auto;
+      line-height: 1.6;
       position: relative;
     }
 
     /* ── PROGRESS ── */
     .progress-bar-wrap {
       background: var(--border);
-      height: 4px;
+      height: 3px;
     }
     .progress-bar-fill {
-      height: 4px;
-      background: var(--accent);
+      height: 3px;
+      background: var(--cyan-500);
       width: 0%;
       transition: width 0.4s ease;
     }
 
     /* ── LAYOUT ── */
     main {
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto;
-      padding: 32px 16px 64px;
+      padding: 36px 16px 80px;
     }
 
     /* ── SECTION CARD ── */
     .section-card {
-      background: var(--card);
+      background: var(--surface);
       border-radius: var(--radius);
       border: 1px solid var(--border);
       padding: 32px;
       margin-bottom: 24px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      box-shadow: 0 1px 6px rgba(17,24,39,0.06);
     }
+    .section-card:nth-child(even) {
+      background: var(--bg);
+    }
+
+    /* H2 style : border-left or */
     .section-title {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--primary);
+      gap: 12px;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--navy-800);
       margin-bottom: 24px;
-      padding-bottom: 12px;
-      border-bottom: 2px solid var(--border);
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      border-left: 4px solid var(--gold-500);
+      padding-left: 12px;
     }
     .section-title .num {
-      background: var(--accent);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 800;
-      width: 24px;
-      height: 24px;
+      background: var(--navy-800);
+      color: var(--gold-500);
+      font-size: 11px;
+      font-weight: 700;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      font-family: var(--font-display);
     }
 
     /* ── FIELD ── */
@@ -130,18 +197,23 @@
 
     label {
       display: block;
-      font-size: 14px;
+      font-family: var(--font-body);
+      font-size: 13px;
       font-weight: 600;
-      color: var(--text);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold-muted);
       margin-bottom: 8px;
     }
-    label .req { color: var(--accent); margin-left: 2px; }
+    label .req { color: var(--gold-500); margin-left: 2px; }
     label .hint {
       display: block;
       font-weight: 400;
       font-size: 12px;
       color: var(--muted);
-      margin-top: 2px;
+      margin-top: 3px;
+      text-transform: none;
+      letter-spacing: 0;
     }
 
     input[type="text"],
@@ -152,16 +224,17 @@
       width: 100%;
       padding: 10px 14px;
       border: 1px solid var(--border);
-      border-radius: 7px;
+      border-radius: var(--radius);
+      font-family: var(--font-body);
       font-size: 14px;
       color: var(--text);
-      background: #fafafa;
+      background: #fafbfc;
       transition: border-color 0.2s, box-shadow 0.2s;
       outline: none;
     }
     input:focus, select:focus, textarea:focus {
-      border-color: #3b82f6;
-      box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+      border-color: var(--cyan-500);
+      box-shadow: 0 0 0 3px rgba(20,178,212,0.15);
       background: #fff;
     }
     textarea { resize: vertical; min-height: 90px; }
@@ -176,15 +249,12 @@
       grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
     }
 
-    .choice-item {
-      position: relative;
-    }
+    .choice-item { position: relative; }
     .choice-item input[type="radio"],
     .choice-item input[type="checkbox"] {
       position: absolute;
       opacity: 0;
-      width: 0;
-      height: 0;
+      width: 0; height: 0;
     }
     .choice-item label {
       display: flex;
@@ -192,37 +262,50 @@
       gap: 10px;
       padding: 11px 14px;
       border: 1.5px solid var(--border);
-      border-radius: 8px;
+      border-radius: var(--radius);
       cursor: pointer;
       font-size: 13.5px;
       font-weight: 500;
-      background: #fafafa;
+      font-family: var(--font-body);
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--text);
+      background: #fafbfc;
       transition: all 0.15s;
       margin: 0;
     }
+    /* Indicateur radio/checkbox */
     .choice-item label::before {
       content: '';
       flex-shrink: 0;
-      width: 16px;
-      height: 16px;
-      border: 2px solid #d1d5db;
+      width: 16px; height: 16px;
+      border: 2px solid var(--border);
       border-radius: 50%;
       transition: all 0.15s;
+      background: #fff;
     }
-    .choice-item.check label::before { border-radius: 4px; }
+    .choice-item.check label::before {
+      border-radius: 4px;
+    }
 
+    /* État checked : cyan */
     .choice-item input:checked + label {
-      border-color: var(--accent);
-      background: #fff5f0;
-      color: #c2410c;
+      border-color: var(--cyan-500);
+      background: var(--cyan-light);
+      color: var(--navy-800);
     }
     .choice-item input:checked + label::before {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: var(--cyan-500);
+      border-color: var(--cyan-500);
+      /* check SVG blanc */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6l3 3 5-5' stroke='white' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-size: 10px;
+      background-repeat: no-repeat;
+      background-position: center;
     }
     .choice-item label:hover {
-      border-color: #9ca3af;
-      background: #f3f4f6;
+      border-color: var(--cyan-500);
+      background: var(--cyan-light);
     }
 
     /* ── STARS ── */
@@ -242,20 +325,21 @@
       gap: 4px;
       direction: rtl;
     }
-    .stars-group input[type="radio"] {
-      display: none;
-    }
+    .stars-group input[type="radio"] { display: none; }
     .stars-group label {
       font-size: 26px;
       cursor: pointer;
-      color: #d1d5db;
+      color: var(--border);
       transition: color 0.15s;
       margin: 0;
+      text-transform: none;
+      letter-spacing: 0;
+      font-weight: 400;
     }
     .stars-group input:checked ~ label,
     .stars-group label:hover,
     .stars-group label:hover ~ label {
-      color: #f59e0b;
+      color: var(--gold-500);
     }
 
     /* ── RANGE SLIDER ── */
@@ -266,16 +350,17 @@
     }
     input[type="range"] {
       flex: 1;
-      height: 6px;
-      accent-color: var(--accent);
+      height: 4px;
+      accent-color: var(--cyan-500);
       cursor: pointer;
     }
     .range-value {
       min-width: 36px;
       text-align: center;
       font-weight: 700;
-      color: var(--accent);
+      color: var(--gold-500);
       font-size: 16px;
+      font-family: var(--font-display);
     }
     .range-labels {
       display: flex;
@@ -285,31 +370,66 @@
       margin-top: 4px;
     }
 
+    /* ── CTA BOX (section 5) ── */
+    .cta-box {
+      background: linear-gradient(135deg, rgba(217,167,74,0.06) 0%, rgba(20,178,212,0.04) 100%);
+      border: 2px dashed var(--gold-500);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+    }
+    .cta-box-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .cta-box-icon {
+      font-size: 24px;
+    }
+    .cta-box-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--navy-800);
+    }
+    .cta-box textarea {
+      border-color: rgba(217,167,74,0.4);
+      background: #fff;
+    }
+    .cta-box textarea:focus {
+      border-color: var(--gold-500);
+      box-shadow: 0 0 0 3px rgba(217,167,74,0.15);
+    }
+
     /* ── SUBMIT ── */
     .submit-wrap {
       text-align: center;
       margin-top: 8px;
     }
     button[type="submit"] {
-      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
-      color: #fff;
+      background: var(--gold-500);
+      color: var(--navy-800);
       border: none;
-      padding: 15px 48px;
-      font-size: 16px;
+      padding: 15px 52px;
+      font-family: var(--font-display);
+      font-size: 15px;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
       border-radius: 50px;
       cursor: pointer;
-      letter-spacing: 0.3px;
-      box-shadow: 0 4px 16px rgba(232,93,38,0.35);
+      box-shadow: 0 4px 18px rgba(217,167,74,0.35);
       transition: all 0.2s;
     }
     button[type="submit"]:hover {
+      background: var(--gold-400);
       transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(232,93,38,0.4);
+      box-shadow: 0 8px 28px rgba(217,167,74,0.45);
     }
     button[type="submit"]:active { transform: translateY(0); }
 
     .submit-note {
+      font-family: var(--font-body);
       font-size: 12px;
       color: var(--muted);
       margin-top: 12px;
@@ -322,18 +442,56 @@
       padding: 60px 24px;
     }
     #success-msg .check-icon {
-      font-size: 56px;
+      font-size: 52px;
       margin-bottom: 16px;
     }
     #success-msg h2 {
+      font-family: var(--font-display);
       font-size: 24px;
+      font-weight: 700;
       color: var(--success);
-      margin-bottom: 10px;
+      border-left: 4px solid var(--gold-500);
+      padding-left: 12px;
+      display: inline-block;
+      margin-bottom: 14px;
     }
     #success-msg p {
+      font-family: var(--font-body);
       color: var(--muted);
-      max-width: 400px;
+      max-width: 420px;
       margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy-800);
+      position: relative;
+      padding: 28px 32px;
+      text-align: center;
+    }
+    /* Liseré or au-dessus du footer */
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: var(--gold-500);
+    }
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-500);
+      margin-bottom: 6px;
+    }
+    .footer-note {
+      font-family: var(--font-body);
+      font-size: 11px;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.04em;
     }
 
     /* ── RESPONSIVE ── */
@@ -341,20 +499,27 @@
       .section-card { padding: 20px 16px; }
       .choice-grid { grid-template-columns: 1fr; }
       .choice-grid.two-col { grid-template-columns: 1fr 1fr; }
+      .topbar { padding: 10px 16px; }
     }
   </style>
 </head>
 <body>
 
+<!-- TOPBAR -->
+<div class="topbar">
+  <span class="topbar-brand">Homneo Business School</span>
+  <span class="topbar-label">L'Académie des Formateurs</span>
+</div>
+
+<!-- HERO -->
 <header>
   <div class="header-badge">🎯 Académie des Formateurs</div>
-  <h1>Baromètre <span>des besoins</span> en formation</h1>
-  <p>Votre avis façonne notre catalogue. <br/> 5 minutes pour co-construire les formations dont vous avez vraiment besoin.</p>
+  <h1>Baromètre <em>des besoins</em> en formation</h1>
+  <p class="hero-sub">Votre avis façonne notre catalogue. 5 minutes pour co-construire les formations dont vous avez vraiment besoin.</p>
 </header>
 <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBar"></div></div>
 
 <main>
-
   <form id="sondageForm" action="https://formspree.io/f/xjgdrrgj" method="POST">
 
     <!-- Honey pot anti-spam -->
@@ -431,7 +596,7 @@
       <div class="section-title"><span class="num">2</span> Vos défis actuels</div>
 
       <div class="field">
-        <label>Quels sont vos principaux points de douleur en ce moment ? <span class="req">*</span>
+        <label>Vos principaux points de douleur <span class="req">*</span>
           <span class="hint">Choisissez jusqu'à 3 priorités</span>
         </label>
         <div class="choice-grid">
@@ -447,7 +612,7 @@
       </div>
 
       <div class="field">
-        <label for="defi_autre">Autre défi que vous souhaitez mentionner ?</label>
+        <label for="defi_autre">Autre défi à mentionner ?</label>
         <textarea id="defi_autre" name="defi_autre" placeholder="Décrivez librement votre situation..."></textarea>
       </div>
     </div>
@@ -457,7 +622,7 @@
       <div class="section-title"><span class="num">3</span> Vos besoins en formation</div>
 
       <div class="field">
-        <label>Sur quels thèmes souhaiteriez-vous vous former en priorité ?
+        <label>Thèmes prioritaires
           <span class="hint">Cochez tout ce qui vous intéresse</span>
         </label>
         <div class="choice-grid">
@@ -477,7 +642,7 @@
       </div>
 
       <div class="field">
-        <label for="besoin_libre">Une formation que vous rêveriez de trouver dans notre catalogue ?</label>
+        <label for="besoin_libre">La formation que vous rêveriez de trouver ?</label>
         <textarea id="besoin_libre" name="besoin_libre" placeholder="Soyez précis : titre, durée, public visé..."></textarea>
       </div>
     </div>
@@ -499,7 +664,7 @@
       </div>
 
       <div class="field">
-        <label>Durée de formation idéale par session</label>
+        <label>Durée idéale par session</label>
         <div class="choice-grid two-col">
           <div class="choice-item"><input type="radio" name="duree" id="dur1" value="1 à 2 heures" /><label for="dur1">1 à 2 heures</label></div>
           <div class="choice-item"><input type="radio" name="duree" id="dur2" value="Demi-journée" /><label for="dur2">Demi-journée</label></div>
@@ -510,7 +675,7 @@
       </div>
 
       <div class="field">
-        <label>Horizon de formation : quand souhaiteriez-vous vous former ?</label>
+        <label>Horizon : quand souhaiteriez-vous vous former ?</label>
         <div class="choice-grid two-col">
           <div class="choice-item"><input type="radio" name="horizon" id="h1" value="Dans les 3 prochains mois" /><label for="h1">Dans les 3 mois</label></div>
           <div class="choice-item"><input type="radio" name="horizon" id="h2" value="Dans les 6 prochains mois" /><label for="h2">Dans les 6 mois</label></div>
@@ -532,18 +697,18 @@
       </div>
 
       <div class="field">
-        <label>Connaissez-vous les leviers de financement disponibles pour votre formation ?
+        <label>Leviers de financement connus
           <span class="hint">Cochez ce que vous connaissez déjà</span>
         </label>
         <div class="choice-grid two-col">
           <div class="choice-item check"><input type="checkbox" name="financement" id="fin1" value="CPF (Compte Personnel de Formation)" /><label for="fin1">💳 CPF</label></div>
           <div class="choice-item check"><input type="checkbox" name="financement" id="fin2" value="Agefice (TNS du commerce et de l'industrie)" /><label for="fin2">🏪 Agefice</label></div>
           <div class="choice-item check"><input type="checkbox" name="financement" id="fin3" value="FIF-PL (professions libérales)" /><label for="fin3">🔖 FIF-PL</label></div>
-          <div class="choice-item check"><input type="checkbox" name="financement" id="fin4" value="Plan de développement des compétences" /><label for="fin4">📋 Plan compétences entreprise</label></div>
+          <div class="choice-item check"><input type="checkbox" name="financement" id="fin4" value="Plan de développement des compétences" /><label for="fin4">📋 Plan compétences</label></div>
           <div class="choice-item check"><input type="checkbox" name="financement" id="fin5" value="Fonds propres / autofinancement" /><label for="fin5">💰 Fonds propres</label></div>
         </div>
-        <div style="margin-top:14px;">
-          <label style="font-weight:500;font-size:13.5px;color:var(--muted);">Souhaiteriez-vous être accompagné(e) pour identifier et activer ces financements ?</label>
+        <div style="margin-top:16px;">
+          <label style="font-weight:500; font-size:13px; color:var(--muted); text-transform:none; letter-spacing:0;">Souhaiteriez-vous être accompagné(e) pour activer ces financements ?</label>
           <div class="choice-grid two-col" style="margin-top:8px;">
             <div class="choice-item"><input type="radio" name="aide_financement" id="af1" value="Oui, c'est une vraie attente" /><label for="af1">✅ Oui, c'est une vraie attente</label></div>
             <div class="choice-item"><input type="radio" name="aide_financement" id="af2" value="Peut-être, pourquoi pas" /><label for="af2">🤔 Peut-être</label></div>
@@ -553,28 +718,25 @@
       </div>
     </div>
 
-    <!-- ═══ 5. SATISFACTION & RECOMMANDATION ═══ -->
+    <!-- ═══ 5. PROPOSITION ═══ -->
     <div class="section-card">
       <div class="section-title"><span class="num">5</span> Vous avez une formation à proposer ou à animer ?</div>
-
       <div class="field">
-        <div style="background: linear-gradient(135deg, #fff5f0 0%, #fef3e2 100%); border: 2px dashed var(--accent); border-radius: 10px; padding: 20px 22px;">
-          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
-            <span style="font-size:26px;">💡</span>
-            <div>
-              <div style="font-size:15px; font-weight:700; color:var(--primary);">Partagez votre idée — thème, public, format, durée, expertise que vous souhaitez mobiliser…</div>
-            </div>
+        <div class="cta-box">
+          <div class="cta-box-header">
+            <span class="cta-box-icon">💡</span>
+            <div class="cta-box-title">Partagez votre idée — thème, public, format, durée, expertise que vous souhaitez mobiliser…</div>
           </div>
-          <textarea name="proposition_formation" rows="4" placeholder="Ex : Je propose une formation d'une journée sur la facilitation graphique pour formateurs débutants. Je peux l'animer en présentiel sur Lyon..." style="width:100%; padding:10px 14px; border:1px solid #f5c6aa; border-radius:7px; font-size:14px; background:#fff; color:var(--text); outline:none; resize:vertical;"></textarea>
+          <textarea name="proposition_formation" rows="4" placeholder="Ex : Je propose une formation d'une journée sur la facilitation graphique pour formateurs débutants. Je peux l'animer en présentiel sur Lyon..."></textarea>
         </div>
       </div>
     </div>
 
-    <!-- ═══ 6. LIBRE ═══ -->
+    <!-- ═══ 6. MOT DE LA FIN ═══ -->
     <div class="section-card">
       <div class="section-title"><span class="num">6</span> Votre mot de la fin</div>
       <div class="field">
-        <label for="message">Un message, une idée, une attente particulière pour l'Académie ?</label>
+        <label for="message">Un message, une idée, une attente pour l'Académie ?</label>
         <textarea id="message" name="message" rows="4" placeholder="Exprimez-vous librement — votre retour nous aide à construire les formations de demain !"></textarea>
       </div>
       <div class="field">
@@ -587,7 +749,7 @@
     </div>
 
     <div class="submit-wrap">
-      <button type="submit">🚀 Envoyer mon baromètre</button>
+      <button type="submit">Envoyer mon baromètre →</button>
       <p class="submit-note">🔒 Vos réponses sont confidentielles et utilisées uniquement pour améliorer notre offre.</p>
     </div>
 
@@ -601,8 +763,14 @@
 
 </main>
 
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Homneo Business School</div>
+  <div class="footer-note">L'Académie des Formateurs — Confidentiel · Données traitées dans le respect du RGPD</div>
+</footer>
+
 <script>
-  // ── Progress bar (based on filled required fields)
+  // ── Progress bar
   function updateProgress() {
     const required = document.querySelectorAll('[required]');
     let filled = 0;
@@ -613,13 +781,11 @@
   document.getElementById('sondageForm').addEventListener('input', updateProgress);
   document.getElementById('sondageForm').addEventListener('change', updateProgress);
 
-  // ── Checkbox limit (max 3 for défis)
+  // ── Limite 3 checkboxes pour "défis"
   document.querySelectorAll('input[name="defi"]').forEach(cb => {
     cb.addEventListener('change', () => {
       const checked = document.querySelectorAll('input[name="defi"]:checked');
-      if (checked.length > 3) {
-        cb.checked = false;
-      }
+      if (checked.length > 3) cb.checked = false;
     });
   });
 
